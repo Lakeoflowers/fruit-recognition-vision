@@ -7,12 +7,8 @@ __pycache__/
 # Local editor settings
 .vscode/
 
-# Dataset and generated uploads
-data/
-uploaded_images/
-
-# Bundled third-party tools and archives
-tools/
+# Redundant archive. The extracted ffmpeg tool directory is tracked.
+tools/ffmpeg-release-essentials.zip
 *.zip
 
 # Generated camera test frame
