@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local editor settings
+.vscode/
+
+# Dataset and generated uploads
+data/
+uploaded_images/
+
+# Bundled third-party tools and archives
+tools/
+*.zip
+
+# Generated camera test frame
+droidcam_test_frame.jpg
+
+# Presentation files are kept outside the code repository by default
+*.pptx
+
+# OS metadata
+.DS_Store
+Thumbs.db

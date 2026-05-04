@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>果蔬识别Vision</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-left" aria-hidden="true"></div>
+    <div class="ambient ambient-right" aria-hidden="true"></div>
+    <div class="ambient ambient-bottom" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="果蔬识别Vision 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">果蔬识别Vision</span>
+      </a>
+      <div class="topbar-note">基于深度学习的果蔬识别系统</div>
+    </header>
+
+    <main class="hero-grid" id="overview">
+      <section class="hero-copy">
+        <div class="eyebrow-row">
+          <p class="eyebrow">系统展示首页</p>
+          <span class="eyebrow-badge">图片识别 · 实时识别</span>
+        </div>
+
+        <h1>打造智能果蔬识别系统，实现精准高效的识别体验。</h1>
+
+        <p class="hero-text">
+          页面保留原有展示风格，只把入口升级为可选择的体验方式。你可以上传图片调用单图识别逻辑，也可以启动已有的摄像头实时识别脚本。
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" id="launchSystem">开始体验系统</button>
+          <button class="ghost-btn" type="button" id="previewTrigger" aria-expanded="false">查看设计亮点</button>
+        </div>
+        <p class="action-note" id="launchStatus">点击后选择“图片上传识别”或“实时摄像头识别”。</p>
+
+        <div class="experience-panel is-hidden" id="experiencePanel">
+          <div class="experience-head">
+            <div>
+              <span>Experience Mode</span>
+              <strong>请选择体验方式</strong>
+            </div>
+            <button class="panel-close" type="button" id="closeExperience" aria-label="关闭">×</button>
+          </div>
+
+          <div class="experience-options">
+            <button class="experience-option" type="button" id="chooseUpload">
+              <span class="option-icon option-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 16V4"></path>
+                  <path d="M7 9l5-5 5 5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+              </span>
+              <strong>图片上传识别</strong>
+              <small>上传图片后自动保存为实际路径，再调用单图识别功能。</small>
+            </button>
+
+            <button class="experience-option" type="button" id="chooseRealtime">
+              <span class="option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 7h4l2-2h4l2 2h4v12H4z"></path>
+                  <circle cx="12" cy="13" r="3.5"></circle>
+                </svg>
+              </span>
+              <strong>实时摄像头识别</strong>
+              <small>启动 04_camera_demo.py，进入实时画面识别窗口。</small>
+            </button>
+          </div>
+
+          <div class="upload-panel is-hidden" id="uploadPanel">
+            <label class="mini-drop-zone" for="imageInput" id="dropZone">
+              <input id="imageInput" type="file" accept="image/*">
+              <span>选择图片或拖拽到这里</span>
+              <small>上传后会保存到 uploaded_images，并按该路径完成识别。</small>
+            </label>
+
+            <div class="upload-preview" id="previewBox">
+              <img id="imagePreview" alt="待识别图片预览">
+              <div>
+                <strong id="fileName">尚未选择图片</strong>
+                <span id="fileMeta">支持 JPG、PNG、WEBP 等常见图片格式</span>
+              </div>
+            </div>
+
+            <button class="primary-btn mini-submit" type="button" id="predictButton" disabled>开始图片识别</button>
+
+            <div class="upload-result is-hidden" id="resultContent">
+              <div class="best-result">
+                <span>最高匹配</span>
+                <strong id="bestLabel">-</strong>
+                <em id="bestScore">0%</em>
+              </div>
+              <div class="result-meta">
+                <span id="elapsedTime">耗时 -</span>
+                <span id="deviceName">设备 -</span>
+              </div>
+              <p class="saved-path" id="savedPath"></p>
+              <div class="prediction-list" id="predictionList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panels">
+          <article class="intro-card">
+            <span class="intro-kicker">项目定位</span>
+            <div class="intro-head">
+              <span class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3l7 4v5c0 4.6-2.9 7.6-7 9-4.1-1.4-7-4.4-7-9V7l7-4z"></path>
+                </svg>
+              </span>
+              <div>
+                <h2>轻量模型 + 图片识别 + 实时识别</h2>
+                <p>把训练、单图推理和摄像头识别串成一个清晰入口，页面适合展示，也能直接使用。</p>
+              </div>
+            </div>
+            <div class="intro-points">
+              <span>图片上传识别</span>
+              <span>摄像头实时识别</span>
+              <span>结果排序展示</span>
+            </div>
+          </article>
+
+          <div class="metrics">
+            <article class="metric-card">
+              <strong>12</strong>
+              <span>果蔬类别</span>
+            </article>
+            <article class="metric-card">
+              <strong>MobileNetV2</strong>
+              <span>核心模型</span>
+            </article>
+            <article class="metric-card">
+              <strong>Top-5</strong>
+              <span>候选结果</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-visual" aria-label="系统主视觉">
+        <div class="visual-caption">
+          <span class="caption-dot"></span>
+          <span>系统主视觉概览</span>
+        </div>
+
+        <div class="visual-cluster">
+          <div class="visual-card">
+            <div class="visual-overlay visual-overlay-top">
+              <span class="overlay-dot"></span>
+              <div>
+                <strong>结构化识别界面</strong>
+                <span>把输入图像、模型推理和结果输出整合为清晰流程。</span>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 720 820" role="img" aria-label="紫粉渐变抽象建筑插画">
+              <defs>
+                <linearGradient id="panelBg" x1="4%" y1="8%" x2="96%" y2="96%">
+                  <stop offset="0%" stop-color="#f7edff"/>
+                  <stop offset="42%" stop-color="#e0c2ff"/>
+                  <stop offset="76%" stop-color="#f5c2df"/>
+                  <stop offset="100%" stop-color="#e1f8eb"/>
+                </linearGradient>
+                <linearGradient id="towerA" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3f177d"/>
+                  <stop offset="100%" stop-color="#7d41f2"/>
+                </linearGradient>
+                <linearGradient id="towerB" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6f2ae1"/>
+                  <stop offset="100%" stop-color="#ef5da8"/>
+                </linearGradient>
+                <linearGradient id="towerC" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8f6cf7"/>
+                  <stop offset="100%" stop-color="#37b36b"/>
+                </linearGradient>
+                <linearGradient id="waveLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7c3aed"/>
+                  <stop offset="58%" stop-color="#ef5da8"/>
+                  <stop offset="100%" stop-color="#37b36b"/>
+                </linearGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="24"></feGaussianBlur>
+                </filter>
+              </defs>
+
+              <rect x="50" y="54" width="620" height="712" rx="58" fill="url(#panelBg)"/>
+              <circle cx="520" cy="164" r="76" fill="#ffffff" opacity="0.92"/>
+              <circle cx="548" cy="186" r="96" fill="#ffffff" opacity="0.18" filter="url(#softGlow)"/>
+              <path d="M120 650 C188 614, 250 602, 334 566 C448 516, 554 466, 628 390" fill="none" stroke="url(#waveLine)" stroke-width="5" opacity="0.2"/>
+              <path d="M114 540 C184 520, 236 522, 304 492 C372 462, 432 430, 492 368 C544 314, 576 260, 610 196" fill="none" stroke="rgba(55,179,107,0.24)" stroke-width="4"/>
+
+              <path d="M188 652 L286 228 L340 228 L274 652 Z" fill="url(#towerA)"/>
+              <path d="M292 652 L390 160 L460 160 L398 652 Z" fill="url(#towerB)"/>
+              <path d="M416 652 L510 282 L570 282 L542 652 Z" fill="url(#towerC)"/>
+              <path d="M354 112 L404 160 L308 160 Z" fill="#6c2ce2"/>
+              <path d="M266 198 L304 228 L246 228 Z" fill="#9969ff"/>
+              <path d="M488 248 L526 282 L462 282 Z" fill="#47bf75"/>
+
+              <g opacity="0.58" stroke="#ffffff">
+                <line x1="240" y1="304" x2="292" y2="304"/>
+                <line x1="224" y1="374" x2="280" y2="374"/>
+                <line x1="208" y1="444" x2="268" y2="444"/>
+                <line x1="316" y1="240" x2="398" y2="240"/>
+                <line x1="304" y1="318" x2="388" y2="318"/>
+                <line x1="294" y1="396" x2="378" y2="396"/>
+                <line x1="284" y1="474" x2="368" y2="474"/>
+                <line x1="448" y1="346" x2="510" y2="346"/>
+                <line x1="434" y1="420" x2="502" y2="420"/>
+                <line x1="422" y1="494" x2="494" y2="494"/>
+              </g>
+
+              <rect x="150" y="620" width="440" height="32" rx="16" fill="#45157c" opacity="0.22"/>
+              <rect x="136" y="666" width="466" height="14" rx="7" fill="#ffffff" opacity="0.24"/>
+              <rect x="138" y="94" width="150" height="92" rx="24" fill="rgba(255,255,255,0.84)" stroke="rgba(255,255,255,0.36)"/>
+              <text x="166" y="130" fill="#5d23bc" font-size="18" font-family="Arial, sans-serif" font-weight="700">Vision</text>
+              <text x="166" y="156" fill="#7849de" font-size="12" font-family="Arial, sans-serif">识别 / 分析 / 展示</text>
+            </svg>
+          </div>
+
+          <div class="visual-side">
+            <article class="insight-card">
+              <div class="insight-head">
+                <span class="icon-chip icon-chip-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 14c1.5-4.2 5-7.4 10-9-1.1 5.5-4.1 9.1-8.8 11.1C5.9 16.6 4 16.5 3 16c.4-.8 1.2-1.5 3-2z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>识别能力概览</strong>
+                  <span>结果、置信度、候选项清晰展示</span>
+                </div>
+              </div>
+              <div class="insight-list">
+                <div class="insight-item">
+                  <label>单图识别</label>
+                  <p>对应 03_inference.py 的图片路径推理逻辑。</p>
+                </div>
+                <div class="insight-item">
+                  <label>实时识别</label>
+                  <p>保留 04_camera_demo.py 的摄像头识别入口。</p>
+                </div>
+                <div class="insight-item">
+                  <label>路径保存</label>
+                  <p>上传图片会以文件名保存，便于后续复查。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="sample-panel">
+              <div class="sample-head">
+                <strong>结果分析面板</strong>
+                <span>候选结果预览</span>
+              </div>
+              <div class="sample-list">
+                <div class="sample-row">
+                  <label>最高匹配</label>
+                  <div class="sample-meter"><i style="width: 96%"></i></div>
+                  <em>96%</em>
+                </div>
+                <div class="sample-row">
+                  <label>候选项</label>
+                  <div class="sample-meter sample-meter-soft"><i style="width: 72%"></i></div>
+                  <em>72%</em>
+                </div>
+                <div class="sample-row">
+                  <label>备选项</label>
+                  <div class="sample-meter sample-meter-green"><i style="width: 58%"></i></div>
+                  <em>58%</em>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="feature-strip is-hidden" id="features">
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v12H4z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h5"></path>
+          </svg>
+        </div>
+        <h2>展示清晰</h2>
+        <p>首页保持统一视觉，重点展示系统定位、识别流程和关键能力。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon feature-icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v18"></path>
+            <path d="M5 12h14"></path>
+            <circle cx="12" cy="12" r="8"></circle>
+          </svg>
+        </div>
+        <h2>入口可用</h2>
+        <p>开始体验系统后可选择图片上传或实时识别，避免入口含义混乱。</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon feature-icon-pink" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 19h12"></path>
+            <path d="M8 16l4-8 4 8"></path>
+            <path d="M10 12h4"></path>
+          </svg>
+        </div>
+        <h2>使用友好</h2>
+        <p>上传图片后自动保存路径并识别，不需要手动修改 03 脚本中的 IMG_PATH。</p>
+      </article>
+    </section>
+
+    <section class="workflow is-hidden" id="workflow">
+      <article class="workflow-card">
+        <span>01</span>
+        <h3>上传或拍摄图像</h3>
+        <p>通过网页上传图片，或通过 04 脚本连接摄像头画面。</p>
+      </article>
+      <article class="workflow-card">
+        <span>02</span>
+        <h3>模型完成识别</h3>
+        <p>使用 MobileNetV2 对图像进行预处理和分类推理。</p>
+      </article>
+      <article class="workflow-card">
+        <span>03</span>
+        <h3>输出识别结果</h3>
+        <p>返回最高匹配类别、置信度和候选排序结果。</p>
+      </article>
+    </section>
+
+    <section class="tech-showcase is-hidden" id="technology">
+      <article class="tech-card">
+        <div class="section-heading">
+          <span class="section-mark"></span>
+          <div>
+            <strong>技术亮点</strong>
+            <p>保留 01、02、03、04 的脚本分层，同时让 05 成为统一入口。</p>
+          </div>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <h3>01 数据加载</h3>
+            <p>组织训练和验证数据，保证类别顺序稳定。</p>
+          </div>
+          <div class="tech-item">
+            <h3>02 模型训练</h3>
+            <p>训练 MobileNetV2 并保存 fruit_model.pth。</p>
+          </div>
+          <div class="tech-item">
+            <h3>03/04/05 推理入口</h3>
+            <p>覆盖单图、实时摄像头和网页上传三种使用方式。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
